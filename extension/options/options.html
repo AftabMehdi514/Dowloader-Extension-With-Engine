@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DownloaderApp Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>DownloaderApp</h1>
+    <p class="lead">Auto Download uses the quality below and runs fully in the background (even while formats are still loading).</p>
+
+    <section>
+      <label class="row"><span>Enable on all pages</span><input type="checkbox" id="enabled" checked /></label>
+      <label class="row"><span>Floating Download button</span><input type="checkbox" id="showFloatingButton" checked /></label>
+      <label class="field">
+        <span>Auto Download quality</span>
+        <select id="autoMaxHeight">
+          <option value="1080">Up to 1080p (recommended)</option>
+          <option value="720">Up to 720p</option>
+          <option value="480">Up to 480p</option>
+          <option value="best">Absolute best available</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="save">Save</button>
+      <button type="button" id="openDownloads" class="ghost">Open Downloads folder</button>
+      <span id="msg"></span>
+    </div>
+
+    <section class="queue-section">
+      <div class="queue-head"><h2>Active downloads</h2><button type="button" id="refreshJobs" class="ghost small">Refresh</button></div>
+      <p class="queue-hint">In-progress and failed jobs only. Successful finishes are cleared from this list.</p>
+      <div id="jobsList" class="queue-list"></div>
+    </section>
+
+    <section class="queue-section">
+      <div class="queue-head"><h2>Queue</h2><button type="button" id="refreshQueue" class="ghost small">Refresh</button></div>
+      <p class="queue-hint">Formats are fetched when you queue. Select one or more, then Download. Completed items are removed automatically.</p>
+      <div id="queueList" class="queue-list"></div>
+      <div class="queue-actions"><button type="button" id="clearDone" class="ghost">Clear finished / errors</button></div>
+    </section>
+
+    <section class="help">
+      <h2>Engine</h2>
+      <ol>
+        <li>Run <code>browser-extension\companion\start.bat</code> and keep that window open.</li>
+        <li>Load unpacked extension from <code>browser-extension\extension</code>.</li>
+        <li>Files save to your normal Downloads folder. Cache is under <code>F:\Cache\DownloaderExt</code>.</li>
+      </ol>
+      <div id="engineState" class="engine-state">Checking engine…</div>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

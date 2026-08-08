@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DownloaderApp</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">DownloaderApp</div>
+    <label class="switch"><input type="checkbox" id="enabled" checked /><span class="slider"></span></label>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <span class="dot" id="dot"></span>
+      <div>
+        <div class="label" id="statusLabel">Checking engine…</div>
+        <div class="sub" id="statusSub">yt-dlp engine</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card jobs">
+    <div class="label">Background downloads</div>
+    <div id="jobsList" class="jobs-list"><div class="sub">None</div></div>
+  </section>
+
+  <p class="hint" id="hint">
+    Keep <code>companion\start.bat</code> open. Auto uses Options quality and runs in background.
+  </p>
+
+  <section class="actions">
+    <button type="button" id="btnRefresh">Refresh</button>
+    <button type="button" id="btnFolder" class="ghost">Folder</button>
+    <button type="button" id="btnOptions" class="ghost">Options</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

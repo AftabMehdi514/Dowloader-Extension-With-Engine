@@ -1,0 +1,85 @@
+DownloaderApp — Browser Extension ENGINE requirements
+======================================================
+Edit this file freely. Save it. Tell the agent when ready to rebuild the engine.
+DO NOT change the extension UI / UX / panel / popup / options look unless this file says so.
+
+STATUS
+------
+- UI + UX kept as-is under: browser-extension\extension\
+- Old companion engine REMOVED (was: companion\server.py + start.bat)
+- Engine will be rebuilt from scratch using THIS file as the source of truth
+
+
+WHAT THE USER WANTS (from requests so far)
+------------------------------------------
+
+1) Product
+   - Chrome (modern Chromium) extension that downloads videos
+   - Works on major sites: YouTube, Facebook, Instagram, TikTok, X/Twitter, and general pages with video when possible.
+   - Load unpacked from: browser-extension\extension
+
+2) UI / UX (KEEP — do not redesign)
+   - Auto-active on pages when enabled (no “open popup first to activate this tab”).
+   - Sleek in-page Download button (SaveFrom-style panel reference was provided).
+   - YouTube: floating Download + inject near action bar when possible.
+   - Panel shows:
+     - Auto Download (uses Options quality if user presses it it dispapera pop up and it download the vidoe in the background provde user ability to set fore exmpel he set option max so everyitm he syas auto donaldo the vidoe is donaldoed in maximum formate avialbe or if he set < 1080 then max format that is less than this (any availbae) he may som other as well deafult it is less thatn 1080 max , or also opiotn liek equal or less than 1080 if 1080 is avliale ok wiht this if not then some lower format make it this default user cna set deafult for extenion any time  )
+     - Put in Queue ( if he puts in queue he can see them in extension settings he can there click agian see formates(that are fetched now mean whne queued formats are fetched ) user slelct format and hit donaldo and it donwalds there if donwlso is compelte that item is removed from queue )
+     - Format rows with labels + sizes (e.g. MP4 1080p · 19.3 MB)
+     -  no converter button but list the audio formats with vidoe formates as well - user may choose one or many formats ilcuidng lets say he chooses (keep in mind video format mean audio also included embedeed as noramo) but if he chooses audio selelct only audio than audio format is also donwaloaded along with normal video doanled acc to hsi choice 
+
+     - Open download folder ( a button there in extenison setting as well in popup so he can opne that odnaoed folder)
+     - Options / More
+   - Popup: engine status + background jobs list + enable toggle.
+   - Options: enable, show floating button, Auto quality (1080 / 720 / 480 / best).
+
+3) Behavior that must work
+   - Detect video URL on the current page automatically.
+   - Click Download → show formats with REAL sizes (like these 1080 p 700 MB but make sure thery are the origian onces mean accurate.
+   - While formats are still loading:
+     - Auto + Queue must already be usable.
+     - Pressing Auto closes the panel and continues in BACKGROUND.
+     - Auto uses the quality saved in Options
+   - Picking a format row: keep panel open and show progress (if user don;t click auto or queue then it mean he want to see donaled progress live so pop not dispaperas.
+   - Outside click may close the panel UI,  importatn if donwlaidn is running it must continue but must NOT cancel an already-started download.
+   - Downloads run in background; badge / popup can show progress.
+   - Notify when complete / failed.
+   - Finished files go to the user’s normal Chrome Downloads folder
+     (e.g. %USERPROFILE%\Downloads), not a mystery cache-only location.
+   - Provide “Open download folder” that opens that folder.
+   - Queue: add item, list, remove, download queued item with Auto quality.
+
+4) Engine expectations (rebuild this part)
+   - Previous approach used a local companion process + yt-dlp talking to the extension
+     on http://127.0.0.1:17865 — that engine was removed and must be redesigned/rebuilt.
+   - Browser-only network sniffing alone was rejected (gave tiny Facebook.mp4 previews / hangs).
+   - Formats + download must be reliable and correct.
+   - Must not hang Chrome message handlers for minutes while fetching info
+     (use async start + poll for format fetch).
+   - Prefer not locking Chrome with “cookies-from-browser” style hangs while Chrome is open;
+     cookie export from the extension is OK if needed for logged-in sites (FB etc.).
+   - Cache / temp should live under F:\Cache\... (wipeable), not fill C:.
+   - Keep companion start simple for the user (e.g. one start script) if a local engine is required again.
+   - Only one engine instance should own the port (avoid stale old process serving broken APIs).
+
+5) Non-goals / constraints
+   - Do not change Android app code for this workstream.
+   - Do not redesign the existing extension UI unless this file explicitly asks.
+   - Do not claim “works” if Auto says completed but no file appears in Downloads.
+
+
+YOUR EDITS (user — modify below)
+---------------------------------
+[Write changes, priorities, tech choices, and anything to drop/add here]
+
+i have made change upper text 
+
+READY CHECKLIST (when you finish editing)
+-----------------------------------------
+[ ] I saved this file
+[ ] I told the agent: rebuild the engine from ENGINE_REQUIREMENTS.txt
+
+one thing that is worth is nothing should go silently failing - each probme or error comes i shoudl 
+be able to see it clearly all fiels being downlaoed shoudl show me status in extenions setting wehre sucessfuls re not shown but in progress in backgourdn 
+what is the status i shoud make sure you write in a sucha way i can see the system state crytal clear no silent fails 
+

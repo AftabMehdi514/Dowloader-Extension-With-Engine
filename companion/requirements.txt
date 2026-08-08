@@ -1,0 +1,3 @@
+# Optional — engine uses stdlib HTTP + system yt-dlp.
+# Prefer already-installed yt-dlp on PATH.
+yt-dlp>=2024.1.0
